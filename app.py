@@ -124,8 +124,7 @@ def create_app(config=None):
     def catalog():
         query = request.args.get("q", "").strip()[:100]
         products = db().execute(
-            "SELECT * FROM products WHERE instr(lower(name), lower(?)) > 0 OR ? = '' ORDER BY id",
-            (query, query),
+            f"SELECT * FROM products WHERE name LIKE '%{query}%' ORDER BY id"
         ).fetchall()
         return render_template("catalog.html", products=products, query=query)
 
